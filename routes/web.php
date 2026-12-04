@@ -1,10 +1,15 @@
 <?php
 
 use App\Http\Controllers\DebtorController;
+use App\Http\Controllers\LoanController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::redirect('/', '/loans')->name('home');
 
-Route::resource('debtors', DebtorController::class)->only(['index', 'show']);
+Route::get('/loans', [LoanController::class, 'index'])->name('loans.index');
+
+Route::get('/debtors', [DebtorController::class, 'index'])->name('debtors.index');
+
+Route::get('/debtor/{debtor}', [DebtorController::class, 'show'])->name('debtors.show');
+
+Route::resource('loans', LoanController::class)->only(['show']);
